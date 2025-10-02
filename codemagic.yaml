@@ -1,0 +1,17 @@
+workflows:
+  android-build:
+    name: Build Android APK
+    environment:
+      sdk: 31
+      java: 17
+    scripts:
+      - name: Clean project
+        script: sh gradlew clean
+      - name: Build Debug APK
+        script: sh gradlew assembleDebug
+    artifacts:
+      - build/app/outputs/apk/debug/*.apk
+    publishing:
+      email:
+        recipients:
+          - your@email.com
